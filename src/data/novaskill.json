@@ -1,0 +1,20 @@
+{
+  "observations": {
+    "flow": {
+      "2026-06": { "warm": 92, "hot": 9 },
+      "2026-07": { "warm": 127, "hot": 14 },
+      "2026-08": { "warm": 176, "hot": 18 }
+    },
+    "peaks": { "launch": 420, "maximum": 690, "hotMaximum": 86, "durationDays": 2 },
+    "distribution": { "eveningPercent": 64, "from": "18:30", "to": "22:30", "operatingDays": 7 },
+    "team": { "staff": 12, "averageShift": 9.2, "calls": 96, "messages": 118, "phoneMinutes": 128, "activityHours": 6.2 },
+    "response": { "medianHours": 8, "medianMinutes": 40, "minutes": 15, "withinMinutesPercent": 6, "workingHours": 3, "withinWorkingHoursPercent": 34, "automationFirstPercent": 65 },
+    "funnels": {
+      "warm": { "incoming": 100, "dialogue": 64, "orderOrDeposit": 18, "paid": 7 },
+      "hot": { "incoming": 100, "dialogue": 82, "orderOrDeposit": 61, "paid": 43 }
+    },
+    "paymentWindowDays": 14
+  },
+  "employer": { "requiredHours": 48, "productiveHours": 7, "weeklyShifts": 6, "alternativeShifts": 5 },
+  "planning": { "reserveRates": [0.2, 0.3], "balanceMinPercent": 85, "balanceMaxPercent": 100, "peakModel": "proportional" }
+}
