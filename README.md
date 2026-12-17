@@ -7,7 +7,7 @@ https://valeriya-osipova.github.io/NovaSkill/
 
 ## Демо
 
-GitHub Pages пока не опубликован. Доступны [первый экран](docs/screenshots/first-screen.png) и [обзор возможностей](PROJECT_REPORT.md).
+Доступны [первый экран](docs/screenshots/first-screen.png) и [обзор возможностей](PROJECT_REPORT.md).
 
 ## Технологии
 
