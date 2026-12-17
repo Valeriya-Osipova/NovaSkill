@@ -42,7 +42,7 @@
   color: #5048be; display: grid; place-items: center; border-radius: 50%; width: 27px; height: 27px; font-weight: 650;
 }
 .rationale p + h3 { margin-top: 16px }
-@media (max-width: 700px) {
+@container (max-width: 700px) {
   #staff > .switch { flex-direction: column }
   #staff > .switch button { display: flex; align-items: center; justify-content: space-between; padding-inline: 10px; font-size: 13px }
   #staff small { margin: 0 }

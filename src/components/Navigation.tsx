@@ -21,6 +21,9 @@ export function Navigation() {
       setActive(bottom && linked && linked.getBoundingClientRect().top >= 80 ? linked.id :
         bottom ? 'decision' : current.at(-1)?.[0] ?? 'overview')
     }
+    // При прямом открытии ссылки секций ещё нет в исходном HTML.
+    const anchor = sections.find(([id]) => '#' + id === location.hash)
+    if (anchor) document.getElementById(anchor[0])?.scrollIntoView?.()
     sync()
     window.addEventListener('scroll', sync)
     window.addEventListener('resize', sync)

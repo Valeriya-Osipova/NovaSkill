@@ -1,11 +1,10 @@
 import { useEffect, useState } from 'react'
 import { periods, planning } from '../data'
-import { scenario, schedules, type Parameters } from '../domain/staffing'
+import { limit, scenario, schedules, type Parameters } from '../domain/staffing'
 import type { Period, Segment } from '../domain/types'
 
 type Settings = Parameters & { period: Period; segment: Segment }
 export const storageKey = 'novaskill:settings:v1'
-export const limit = 35
 export const defaults: Parameters = {
   scenario: 'ordinary', managers: scenario('ordinary').managers, schedule: '5/2', reserve: planning.reserveRates[0]!,
 }

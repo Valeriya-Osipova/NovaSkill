@@ -49,6 +49,7 @@ export function scenario(name: Scenario) {
 }
 
 export const schedules = { '5/2': employer.alternativeShifts, '6/1': employer.weeklyShifts }
+export const limit = 35
 
 export type Parameters = {
   scenario: Scenario
@@ -58,6 +59,9 @@ export type Parameters = {
 }
 
 export function calculatePlan({ scenario: name, managers, schedule, reserve }: Parameters) {
+  if (managers > limit || !planning.reserveRates.includes(reserve)) {
+    throw new RangeError('Размер смены или резерв вне диапазона калькулятора')
+  }
   const normal = scenario('ordinary')
   const demand = scenario(name)
   const days = observations.distribution.operatingDays

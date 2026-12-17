@@ -27,7 +27,7 @@ export function Traffic({ period }: { period: Period }) {
           </span>)}
         </div>
         <p className="muted">Рост за весь период · август к июню</p>
-        <div className="plot" aria-label={'Выбран месяц — ' + months[period]}>
+        <div className="plot" role="group" aria-label={'Выбран месяц — ' + months[period]}>
           <ResponsiveContainer width="100%" height="100%">
             <AreaChart data={series} margin={{ left: 0, right: 30, top: 20, bottom: 0 }}>
               <CartesianGrid vertical={false} strokeDasharray="4 4" stroke="#dee4ef"/>
