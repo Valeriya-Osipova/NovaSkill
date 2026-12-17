@@ -45,7 +45,7 @@ test.each(cases)('32 комбинации на экране · %s', (scenario, h
       expect(screen.getByLabelText('Базовый штат').textContent).toBe(String(base))
       expect(screen.getByLabelText('Штат с резервом').textContent).toBe(String(target))
       expect(screen.getByLabelText('На менеджера').textContent).toBe(format(hours / managers) + ' ч')
-      expect(screen.getByText(format(100 * hours / (7 * managers)) + '%')).toBeDefined()
+      expect(document.querySelector('.reading strong')!.textContent).toBe(format(100 * hours / (7 * managers)) + '%')
       const advice = document.querySelector('#advice')!.textContent
       expect(advice).toContain('В смене — ' + managers + '.')
       expect(advice).toContain('Постоянный штат — ' + target + ' чел.')
@@ -64,6 +64,25 @@ test('контрольные коэффициенты', () => {
   expect(paymentRatio()).toBeCloseTo(6.14)
   expect(funnel('warm').map(s => s.stepPercent)).toEqual([null,64,28.125,expect.closeTo(38.89)])
   expect(funnel('hot').map(s => s.stepPercent)).toEqual([null,82,expect.closeTo(74.39),expect.closeTo(70.49)])
+})
+
+test('факты и ограничения в опубликованном тексте отчёта', () => {
+  render(<App/>)
+  fireEvent.click(screen.getByText('Показать рекомендацию'))
+  const traffic = document.querySelector('#traffic')!.textContent
+  for (const phrase of ['176', '420', '690', '2 дня', '86 в день', '9,8 тёплого контакта']) {
+    expect(traffic).toContain(phrase)
+  }
+  const team = document.querySelector('#team')!.textContent
+  for (const phrase of ['18:30–22:30', '7 дней в неделю', '15 мин', '3 рабочих часа', 'только автоматика']) {
+    expect(team).toContain(phrase)
+  }
+  const advice = document.querySelector('#advice')!.textContent
+  for (const phrase of ['7 человек в обычной смене', '10 в штате', '12–13 с резервом', '91,3%', '100%',
+    '64%', '8 ч 40 мин', '6%', '43%', '7%', '18:30–22:30', 'сохранить подрядчика',
+    'Горячие заявки обрабатывать первыми', 'гипотезой', 'выручке', 'маржинальности']) {
+    expect(advice).toContain(phrase)
+  }
 })
 
 test.each([{ scenario:'bad' }, { schedule:'4/3' }, { reserve: .5 }, { managers:36 }, { managers: undefined }])(

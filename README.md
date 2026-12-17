@@ -17,7 +17,9 @@
 | `npm run preview` | Локальный просмотр после сборки |
 | `npm run test:e2e` | После `npm run build` проверяет сборку из /NovaSkill/ на пяти ширинах и обновляет снимки в docs/screenshots |
 
-Playwright использует установленный в стандартном каталоге Windows Google Chrome. В остальных окружениях предварительно установите Chromium командой `npx playwright install chromium`. Для проверки нужен свободный порт 4173.
+Playwright использует установленный в стандартном каталоге Windows Google Chrome. В остальных окружениях предварительно установите Chromium командой `npx playwright install chromium`. Для проверки нужны свободные порты 4173 и 4174. Основной набор включает axe-core и восемь размеров экрана.
+
+Для дополнительной проверки установите браузеры командой `npx playwright install firefox webkit` и выполните `npx playwright test --config playwright.smoke.config.ts`. Для одного движка добавьте `--project firefox` или `--project webkit`. См. [отчёт аудита](docs/TEST_REPORT.md) и [реестр дефектов](docs/BUG_REPORT.md).
 
 ## Устройство
 

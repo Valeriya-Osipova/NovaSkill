@@ -9,8 +9,11 @@ export default defineConfig({
     baseURL,
     channel: existsSync('C:/Program Files/Google/Chrome/Application/chrome.exe') ? 'chrome' : undefined,
   },
-  webServer: {
+  webServer: [{
     command: 'npm run preview -- --host 127.0.0.1 --port 4173 --strictPort --base /NovaSkill/',
     url: baseURL,
-  },
+  }, {
+    command: 'npm run preview -- --host 127.0.0.1 --port 4174 --strictPort',
+    url: 'http://127.0.0.1:4174/',
+  }],
 })
