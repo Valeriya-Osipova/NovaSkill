@@ -29,7 +29,7 @@ test('Обычная нагрузка и три состояния смены', 
 
 test('Усиление смены при запуске и пике', async ({ page }) => {
   await page.goto('./')
-  const { button, slider, metric } = controls(page)
+  const { button, slider, metric, calculator } = controls(page)
   await button(/Средний день запуска/).click()
   await expect(metric('Минимум в смене')).toHaveText('17')
   await button(/Установить минимально/).click()
@@ -38,6 +38,7 @@ test('Усиление смены при запуске и пике', async ({ p
   await expect(metric('Минимум в смене')).toHaveText('27')
   await expect(slider).toHaveValue('17')
   await expect(metric('Штат с резервом')).toHaveText('12')
+  await calculator.screenshot({ path: folder + 'staffing-peak.png', animations: 'disabled' })
 })
 
 test('График и кадровый резерв', async ({ page }) => {

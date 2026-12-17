@@ -4,3 +4,9 @@ coverage/
 playwright-report/
 test-results/
 *.local
+.env
+.env.*
+!.env.example
+blob-report/
+playwright/.cache/
+*.log

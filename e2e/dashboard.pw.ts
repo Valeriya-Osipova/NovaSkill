@@ -38,6 +38,9 @@ for (const width of [360, 390, 768, 1024, 1440]) {
     await expect(page.locator('.final')).toHaveText('7%')
     await page.getByRole('button', { name: 'Горячие заявки' }).click()
     await expect(page.locator('.final')).toHaveText('43%')
+    if (width === 1440) {
+      await page.locator('#funnel').screenshot({ path: 'docs/screenshots/funnel.png', animations: 'disabled' })
+    }
     await page.getByRole('button', { name: 'Тёплые контакты' }).press('Space')
     await expect(page.locator('.final')).toHaveText('7%')
     expect(errors).toEqual([])
