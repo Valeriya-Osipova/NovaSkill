@@ -1,6 +1,5 @@
-import { useState } from 'react'
+import { useSettings } from './hooks/useSettings'
 import { Navigation } from './components/Navigation'
-import type { Period } from './domain/types'
 import { Overview } from './features/Overview'
 import { Traffic } from './features/Traffic'
 import { Team } from './features/Team'
@@ -8,15 +7,15 @@ import { Funnel } from './features/Funnel'
 import { Planning } from './features/Planning'
 
 export function App() {
-  const [period, select] = useState<Period>('2026-08')
+  const [settings, update] = useSettings()
   return <>
     <Navigation />
     <main>
-      <Overview period={period} select={select}/>
-      <Traffic period={period}/>
+      <Overview period={settings.period} select={period => update({ period })}/>
+      <Traffic period={settings.period}/>
       <Team/>
-      <Funnel/>
-      <Planning/>
+      <Funnel segment={settings.segment} select={segment => update({ segment })}/>
+      <Planning settings={settings} update={update}/>
     </main>
   </>
 }

@@ -6,7 +6,7 @@ export const num = (value: number, precision: 1 | 2 = 2) => formatters[precision
 export const pct = (value: number, precision: 1 | 2 = 2) => num(value, precision) + '%'
 
 export function Switch<T extends string>({ label, options, value, onChange }: {
-  label: string; options: Record<T, string>; value: T; onChange: (next: T) => void
+  label: string; options: Record<T, ReactNode>; value: T; onChange: (next: T) => void
 }) {
   return <div className="switch" role="group" aria-label={label}>
     {(Object.keys(options) as T[]).map(key =>

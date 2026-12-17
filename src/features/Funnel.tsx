@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { Bar, Heading, Note, Panel, Switch, num, pct } from '../components/ui'
 import { observations } from '../data'
 import { funnel, paymentRatio } from '../domain/metrics'
@@ -9,8 +8,7 @@ const labels = ['Входящий поток', 'Начали диалог', 'О�
   'Полностью оплатили за ' + num(observations.paymentWindowDays) + ' дней']
 const final = (key: Segment) => pct(funnel(key).at(-1)!.totalPercent)
 
-export function Funnel() {
-  const [segment, select] = useState<Segment>('warm')
+export function Funnel({ segment, select }: { segment: Segment; select: (segment: Segment) => void }) {
   const rows = funnel(segment)
   return <section id="funnel">
     <Heading title="Воронка продаж"><Switch label="Тип обращения" options={segments} value={segment} onChange={select}/></Heading>

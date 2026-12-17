@@ -47,3 +47,27 @@ export function scenario(name: Scenario) {
     model: name === 'ordinary' ? null : planning.peakModel,
   }
 }
+
+export const schedules = { '5/2': employer.alternativeShifts, '6/1': employer.weeklyShifts }
+
+export type Parameters = {
+  scenario: Scenario
+  managers: number
+  schedule: keyof typeof schedules
+  reserve: number
+}
+
+export function calculatePlan({ scenario: name, managers, schedule, reserve }: Parameters) {
+  const normal = scenario('ordinary')
+  const demand = scenario(name)
+  const days = observations.distribution.operatingDays
+  const base = baseStaff(normal.managers, days, schedules[schedule])
+  return {
+    demand,
+    capacity: load(managers, demand.requiredHours, employer.productiveHours),
+    missing: Math.max(0, demand.managers - managers),
+    weekly: normal.managers * days,
+    base,
+    target: withReserve(base, reserve),
+  }
+}

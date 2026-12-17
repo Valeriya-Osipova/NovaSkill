@@ -1,0 +1,53 @@
+.reset, .primary, .apply, .stepper button {
+  display: inline-flex; gap: 7px; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 600; min-height: 40px; padding: 9px 14px; border-radius: 9px;
+}
+.reset { color: #5048be; padding-inline: 5px }
+.reset:hover, .apply:hover, .stepper button:hover { background: #e2dfff }
+.primary { background: var(--accent); color: white }
+.primary:hover { background: #5048be }
+.apply, .stepper button { background: #eeedff; color: #5048be }
+.apply { margin-top: 16px; width: 100% }
+#staff > .switch button { white-space: normal; font-size: 14px; padding: 10px 6px }
+#staff small { display: block; font-size: 12px; font-weight: 450; margin-top: 2px }
+.calculator, #advice .pair, .rationale { margin-top: var(--gap) }
+.stepper, .reading, .preferences { display: flex; gap: 12px; align-items: center; margin: 15px 0 }
+.stepper input { flex: 1; min-width: 0; height: 40px; accent-color: var(--accent); cursor: pointer }
+.stepper b { width: 2ch; font-size: 25px; text-align: center; font-variant-numeric: tabular-nums }
+.stepper button { width: 40px; flex: none }
+.stepper button:disabled { opacity: .4; cursor: default }
+[data-load="Дефицит"] { --tone: #dc2626; --label: #b91c1c; --tint: #fef2f2 }
+[data-load="Баланс"] { --tone: #d97706; --label: #92400e; --tint: #fff5df }
+[data-load="Резерв"] { --tone: #16a34a; --label: #117539; --tint: #e8f8ee }
+.reading { gap: 7px; font-size: 13px; color: var(--muted); margin-bottom: 8px; flex-wrap: wrap }
+.reading strong { font-size: 26px; letter-spacing: -.035em; color: var(--ink) }
+.reading span { margin-left: auto; font-weight: 650; color: var(--label); background: var(--tint); padding: 4px 10px; border-radius: 8px }
+.explain { color: var(--label); font-size: 13px; margin: 9px 0 16px }
+.preferences { align-items: stretch; flex-wrap: wrap; font-size: 13px; color: var(--muted) }
+.preferences > div { flex: 1; min-width: 128px }
+.preferences .switch { margin-top: 6px }
+.preferences button { padding: 8px 5px }
+.total { background: #f3f2ff; border-radius: 10px; padding: 8px 12px; margin-top: 15px }
+.total .row { font-weight: 600; margin: 0 }
+.total .row b { font-size: 24px; color: #5048be }
+#staff details { color: var(--muted); font-size: 13px; margin-top: 16px }
+#staff summary { cursor: pointer; color: #5048be; font-weight: 550 }
+#staff details p, #advice article p, .rationale p { margin-top: 8px }
+#decision .panel { font-size: 13.5px; line-height: 1.65; color: #43516a }
+#decision h3 { color: var(--ink) }
+#decision ol { counter-reset: step }
+#decision li { position: relative; margin-top: 14px; padding-left: 38px }
+#decision li::before {
+  counter-increment: step; content: counter(step); position: absolute; left: 0; top: 0; background: #eeedff;
+  color: #5048be; display: grid; place-items: center; border-radius: 50%; width: 27px; height: 27px; font-weight: 650;
+}
+.rationale p + h3 { margin-top: 16px }
+@media (max-width: 700px) {
+  #staff > .switch { flex-direction: column }
+  #staff > .switch button { display: flex; align-items: center; justify-content: space-between; padding-inline: 10px; font-size: 13px }
+  #staff small { margin: 0 }
+  .reset { align-self: flex-start }
+  .stepper { gap: 8px }
+  .reading strong { font-size: 22px }
+  .reading span { padding-inline: 7px }
+}
